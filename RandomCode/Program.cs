@@ -14,17 +14,19 @@ namespace RandomCode
             //var awnser = CalPoints(strs);
             //Console.WriteLine(awnser);
 
-            var head1 = LinkedListTester.FromArray(new[] { 0, 1, 2, 3 });
-            var head2 = LinkedListTester.FromArray(new[] { 0, 1, 2, 3 });
+            var head1 = LinkedListTester.FromArray(new[] { 1, 2, 4 });
+            var head2 = LinkedListTester.FromArray(new[] { 1, 3, 5 });
+            var head3 = LinkedListTester.FromArray(new[] { 2, 6, 7 });
 
             Console.WriteLine("Before:");
             LinkedListTester.Print(head1);
             LinkedListTester.Print(head2);
+            LinkedListTester.Print(head3);
 
-            var result = new Solution().HasCycle(head1);
-            Console.WriteLine(result);
-            //Console.WriteLine("After:");
-            //LinkedListTester.Print(result);
+            var result = new Solution().MergeThreeLists(head1,head2,head3);
+            //Console.WriteLine(result);
+            Console.WriteLine("After:");
+            LinkedListTester.Print(result);
         }
         #region LinkedLists
 
@@ -32,40 +34,80 @@ namespace RandomCode
         {
             public ListNode ReverseList(ListNode head)
             {
-                ListNode prev = null;
+                ListNode previous = null;
                 while(head!=null)
                 {
-                    ListNode Temp = head.next;
-                    head.next = prev;
-                    prev=head;
-                    head = Temp;
+                    ListNode temp = head.next;
+                    head.next = previous;
+                    previous = head;
+                    head = temp;
                 }
-                return prev;
+                return previous;
             }
 
             public ListNode MergeTwoLists(ListNode list1, ListNode list2)
             {
-                var StartNode = new ListNode();
-                var MovingNode = StartNode;
-                while(list1!= null && list2!= null)
+                ListNode StartNode = new ListNode();
+                ListNode MovingPointer = StartNode;
+                while(list1!=null && list2!= null)
                 {
                     if(list1.val<list2.val)
                     {
-                        MovingNode.next = list1;
-                        list1=list1.next;
+                        ListNode temp = list1.next;
+                        MovingPointer.next = list1;
+                        list1 = temp;
                     }
                     else
                     {
-                        MovingNode.next = list2;
-                        list2 = list2.next;
+                        ListNode temp = list2.next;
+                        MovingPointer.next = list2;
+                        list2 = temp;
                     }
-                    MovingNode = MovingNode.next;
+                    MovingPointer = MovingPointer.next;
                 }
-                if (list1 == null)
-                    MovingNode.next = list2;
-                else
-                    MovingNode.next = list1;
+                if(list1!=null)
+                 MovingPointer.next=list1;
+                if(list2!=null)
+                 MovingPointer.next=list2;
 
+                return StartNode.next;
+
+            }
+
+            public ListNode MergeThreeLists(ListNode list1, ListNode list2 , ListNode list3)
+            {
+                ListNode StartNode = new ListNode();
+                ListNode MovingPointer = StartNode;
+                while (list1!=null &&list2!=null && list3!=null)
+                {
+                    if(list1.val<=list2.val && list1.val<=list3.val)
+                    {
+                        MovingPointer.next = list1;
+                        list1 = list1.next;
+                    }
+                    else if(list2.val <= list1.val && list2.val <= list3.val)
+                    {
+                        MovingPointer.next = list2;
+                        list2=list2.next;
+                    }
+                    else
+                    {
+                        MovingPointer.next =list3;
+                        list3 = list3.next;
+                    }
+                    MovingPointer = MovingPointer.next;
+
+                }
+
+                ListNode end=new ListNode();
+                if (list1==null)
+                    end = MergeTwoLists(list2, list3);
+                if (list2==null)
+                    end = MergeTwoLists(list1, list3);
+                if (list3==null)
+                    end = MergeTwoLists(list1, list2);
+
+                MovingPointer.next = end;
                 return StartNode.next;
             }
 
