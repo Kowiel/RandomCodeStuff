@@ -97,4 +97,55 @@ namespace RandomCode.Double_Linked_lists
             size --;
         }
     }
+
+
+    public class ListNode2
+    {
+        public string val;
+        public ListNode2 prev, next;
+
+        public ListNode2(string val, ListNode2 prev = null, ListNode2 next = null)
+        {
+            this.val = val;
+            this.prev = prev;
+            this.next = next;
+        }
+    }
+    public class BrowserHistory
+    {
+        private ListNode2 cur;
+
+        public BrowserHistory(string homepage)
+        {
+            cur=new ListNode2(homepage);
+        }
+
+
+        public void Visit(string url)
+        {
+            cur.next=new ListNode2(url, cur,null);
+            cur=cur.next;
+        }
+
+        public string Back(int steps)
+        {
+            while (cur.prev!=null && steps>0)
+            {
+                cur=cur.prev;
+                steps--;
+            }
+            return cur.val;
+        }
+
+        public string Forward(int steps)
+        {
+            while (cur.next!=null && steps>0)
+            {
+                cur=cur.next;
+                steps--;
+            }
+            return cur.val;
+        }
+    }
+
 }
