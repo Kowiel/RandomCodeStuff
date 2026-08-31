@@ -28,6 +28,43 @@ namespace RandomCode
             Console.WriteLine("After:");
             LinkedListTester.Print(result);
         }
+
+        #region Que
+
+        public static int CountStudents(int[] students, int[] sandwiches)
+        {
+            int studentcount = students.Length;
+            Queue<int> studentLine = new Queue<int>();
+            foreach (var student in students)
+            {
+                studentLine.Enqueue(student);
+            }
+            foreach(int sandwitch in sandwiches)
+            {
+                int count = 0;
+                while (count < studentcount && studentLine.Peek()!=sandwitch)
+                {
+                    studentLine.Enqueue(studentLine.Dequeue());
+                    count++;
+                }
+                if(studentLine.Peek() == sandwitch)
+                {
+                    studentLine.Dequeue();
+                    studentcount--;
+                }
+                else
+                {
+                    break;
+                }
+            }
+            return studentcount;
+
+        }
+
+        #endregion
+
+
+
         #region LinkedLists
 
         public class Solution
@@ -369,6 +406,47 @@ return false;*/
             }
             return res;
 
+        }
+        #endregion
+
+        #region BrowserhistoryHeep
+        public class BrowserHistory
+        {
+            private Stack<string> backHistroy;
+            private Stack<string> forwardHistory;
+            public BrowserHistory(string homepage)
+            {
+                backHistroy = new Stack<string>();
+                forwardHistory = new Stack<string>();
+                backHistroy.Push(homepage);
+            }
+
+            public void Visit(string url)
+            {
+                backHistroy.Push(url);
+                forwardHistory= new Stack<string>();
+            }
+
+            public string Back(int steps)
+            {
+                while (backHistroy.Count > 1 && steps>0)
+                {
+                    forwardHistory.Push(backHistroy.Pop());
+                    steps --;
+                }
+
+                return backHistroy.Peek();
+            }
+
+            public string Forward(int steps)
+            {
+                while(forwardHistory.Count > 0 &&steps>0)
+                {
+                    backHistroy.Push(forwardHistory.Pop());
+                    steps--;
+                }
+                return backHistroy.Peek();
+            }
         }
         #endregion
         public static bool IsValid(string s)
