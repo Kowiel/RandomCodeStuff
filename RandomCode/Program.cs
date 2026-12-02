@@ -1,5 +1,7 @@
 ﻿using System.Collections;
 using System.Diagnostics.Metrics;
+using System.Reflection;
+using System.Security.Cryptography.X509Certificates;
 
 namespace RandomCode
 {
@@ -8,26 +10,523 @@ namespace RandomCode
         static void Main(string[] args)
         {
             //string []strs = { "5", "D", "+", "C" };
-            //int []nums = { 2, 4, 5, 3, 1, 2 };
+            int [][]nums = { new int[]{0, 2}, new int[]{2, 0}, new int[]{2, 2} };
+            int []nums1 = { 1,3,3,4,4,5,6,7,8,8,8,9,12};
+            int []nums2 = { 0, 2, 0, 3, 1, 0, 1, 3, 2, 1 };
             //string Teststring = "([{}])";
 
-            //var awnser = CalPoints(strs);
-            //Console.WriteLine(awnser);
+            //var awnser = BinarySearchT(nums1,9);
+            var awnser = Trap(nums2);
+            Console.WriteLine(awnser);
 
-            var head1 = LinkedListTester.FromArray(new[] { 1, 2, 4 });
-            var head2 = LinkedListTester.FromArray(new[] { 1, 3, 5 });
-            var head3 = LinkedListTester.FromArray(new[] { 2, 6, 7 });
-
-            Console.WriteLine("Before:");
-            LinkedListTester.Print(head1);
-            LinkedListTester.Print(head2);
-            LinkedListTester.Print(head3);
-
-            var result = new Solution().MergeThreeLists(head1,head2,head3);
+            //int x = 44;
+            //var result = QickSort(nums,0,nums.Length-1);
             //Console.WriteLine(result);
-            Console.WriteLine("After:");
-            LinkedListTester.Print(result);
+
+            //var head1 = LinkedListTester.FromArray(new[] { 1, 2, 4 });
+            //var head2 = LinkedListTester.FromArray(new[] { 1, 3, 5 });
+            //var head3 = LinkedListTester.FromArray(new[] { 2, 6, 7 });
+
+            //Console.WriteLine("Before:");
+            //LinkedListTester.Print(head1);
+            //LinkedListTester.Print(head2);
+            //LinkedListTester.Print(head3);
+
+            //var result = new Solution().MergeThreeLists(head1,head2,head3);
+            ////Console.WriteLine(result);
+            //Console.WriteLine("After:");
+            //LinkedListTester.Print(result);
+           void Merge1(int[] nums1, int m, int[] nums2, int n)
+            {
+                int index1 = m-1;
+                int index2 = n-1;
+                int iterationIndex = nums1.Length - 1;
+                while(index1 >= 0 && index2>=0)
+                {
+                    if (nums1[index1] > nums2[index2])
+                    {
+                        nums1[iterationIndex] = nums1[index1];
+                        index1--;
+                        iterationIndex--;
+                    }
+                    else
+                    {
+                        nums1[iterationIndex] = nums2[index2];
+                        index2--;
+                        iterationIndex--;
+                    }
+                }
+
+                while(index2>= 0)
+                {
+                    nums1[iterationIndex] = nums2[index2];
+                    index2--;
+                    iterationIndex--;
+                }
+            }
+            // end
+
         }
+
+        public static int Trap(int[] height)
+        {
+            int maxRight  = height[height.Length-1];
+            int maxLeft = height[0];
+            int left = 0;
+            int right = height.Length-1; 
+            int TotalWater = 0;
+            while(left!=right)
+            {
+                if (height[left]>height[right])
+                {
+                    right--;
+                    if (maxRight > height[right])
+                    {
+                        TotalWater += maxRight - height[right];
+                    }
+                    else
+                    {
+                        maxRight = height[right];
+                    }
+                }
+                else
+                {
+                    left++;
+                    if (maxLeft > height[left])
+                    {
+                        TotalWater += maxLeft - height[left];
+                    }
+                    else
+                        { maxLeft = height[left]; }
+                }
+            }
+
+
+            return TotalWater;
+        }
+
+        public static int MinEatingSpeed(int[] piles, int h)
+        {
+            int begining = 1;
+            int end = piles.Max();
+            int MinSpeed = end;
+
+            while(begining<=end)
+            {
+                int midle = begining+((end-begining)/2);
+                int hours = 0;
+                foreach(int i in piles)
+                {
+                    hours += (int)Math.Ceiling((double)i / midle);
+                }
+                if (hours <= h)
+                {
+                    end = midle - 1;
+                    MinSpeed = midle;
+                }
+                else
+                    begining = midle + 1;
+            }
+
+            return MinSpeed;
+
+        }
+
+        public static int GuessNumber(int n)
+        {
+            int begining = 1;
+            int ending = n;
+
+            while(begining<=ending)
+            {
+                int midle = begining +((ending-begining)/2);
+                int gues = guess(midle);
+                if (gues == 0)
+                    return midle;
+                else if (gues == 1)
+                    begining = midle + 1;
+                else
+                    ending= midle - 1;
+            }
+            return n;
+
+            
+        }
+        public static int guess(int nums)
+        {
+            return -1;
+        }
+        public static bool SearchMatrixROWS(int[][] matrix, int target)
+        {
+            int ROW = matrix.Length;
+            int COLS = matrix[0].Length;
+
+            int left = 0;
+            int right = ROW * COLS - 1;
+
+            while(left <= right)
+            {
+                int middle = left + ((right - left) / 2);
+                int row = middle/COLS;
+                int col = middle%COLS;
+                if (matrix[row][col] > target)
+                    right = middle - 1;
+                else if (matrix[row][col] < target)
+                    left = middle + 1;
+                else
+                    return true;
+            }
+            return false;
+
+
+
+        }
+
+        public static int BinarySearchT(int[] arr,int target)
+        {
+            int start = 0, end = arr.Length-1;
+            while(start <= end)
+            {
+                int midle = (start + end) >>> 1;
+                if (arr[midle]>target)
+                    end = midle-1;
+                else if (arr[midle]<target)
+                    start = midle+1;
+                else
+                    return midle;
+            }
+            return 1;
+        }
+
+
+
+
+
+
+        public static void SortB(int[] nums)
+        {
+            int[] buccket = new int[3];
+            for (int i = 0; i < nums.Length; i++)
+            {
+                buccket[nums[i]] += 1;
+            }
+
+            int pointer = 0;
+            for (int i = 0; i < buccket.Length; i++)
+            {
+                for (int j = 0; j < buccket[i]; j++)
+                {
+                    nums[pointer] = i;
+                    pointer++;
+                }
+
+            }
+        }
+
+        public static int[] SortB(int[] arr,int range)
+        {
+            int[] buccket=new int[range];
+            for(int i=0;i<arr.Length;i++)
+            {
+                buccket[arr[i]] += 1;
+            }
+
+            int pointer = 0;
+            for (int i = 0; i < buccket.Length; i++)
+            {
+                for(int j = 0; j < buccket[i]; j++)
+                {
+                    arr[pointer] = i;
+                    pointer++;
+                }
+            
+            }
+            return arr;
+        }
+
+        public int[][] KClosest(int[][] points, int k)
+        {
+            int start = 0;
+            int right=points.Length-1;
+
+            while (start <= right)
+            {
+                int[] pivot = points[right];
+                int pivotValue = Distance(pivot);
+                int left = start;
+                for (int i = left; i < right; i++)
+                {
+                    int pointDistance = Distance(points[i]);
+                    if (pointDistance < pivotValue)
+                    {
+                        int[] temp = points[left];
+                        points[left] = points[i];
+                        points[i] = temp;
+                        left++;
+                    }
+                }
+
+                points[right] = points[left];
+                points[left] = pivot;
+
+                if (k - 1 == left)
+                    return points.Take(k).ToArray();
+
+                if (k - 1 < left)
+                {
+                    right = left - 1;
+
+                }
+
+
+                if (k - 1 > left)
+                {
+                    start = left + 1;
+                }
+
+            }
+
+            return Array.Empty<int[]>();
+
+            int Distance(int[] point)
+            {
+                return point[0] * point[0] + point[1] * point[1];
+            }
+        }
+
+        void Merge1(int[] nums1, int m, int[] nums2, int n)
+        {
+                int[] tempAray = new int[nums1.Length];
+                int tempindex = 0;
+
+                int left = 0;
+                int right = 0;
+
+
+                while (left < m && right < n)
+                {
+                    if (nums1[left] < nums2[right])
+                    {
+                        tempAray[tempindex]=nums1[left];
+                        left++;
+                        tempindex++;
+                    }
+                    else
+                    {
+                        tempAray[tempindex] = nums2[right];
+                        right++;
+                        tempindex++;
+                    }
+                }
+                while(left < m)
+                {
+                    tempAray[tempindex] = nums1[left];
+                    left++;
+                    tempindex++;
+                }
+                while(right < n)
+                {
+                    tempAray[tempindex] = nums2[right];
+                    right++;
+                    tempindex++;
+                }
+
+                for (int i = 0; i < nums1.Length; i++)
+                {
+                    nums1[i] = tempAray[i];
+            }
+        }
+
+
+        public static int[] QickSort(int[] arr, int start, int end)
+        {
+            if (end - start + 1 <= 1)
+            {
+                return arr;
+            }
+
+            int pivot = arr[end];
+            int left = start;
+
+            for(int i = start; i < end; i++)
+            {
+                if(arr[i] < pivot)
+                {
+                    int temp = arr[left];
+                    arr[left] = arr[i];
+                    arr[i]= temp;
+                    left++;
+                }
+            }
+
+            arr[end] = arr[left];
+            arr[left] = pivot;
+
+            QickSort(arr, start, left - 1);
+            QickSort(arr,left+1, end);
+
+            return arr;
+        }
+
+        public static int[] MergeSort(int[] array,int start, int end)
+        {
+            if(end - start+1<=1)
+                return array;
+            int midle = (start + end) / 2; //can be moved by pointers to avoid ises with int out of bounds
+            MergeSort(array, start, midle);
+            MergeSort(array,midle+1, end);
+
+            Merge(array, start, midle, end);
+            return array;
+        }
+
+        // Merges two subarrays of arr[].
+        // First subarray is arr[start..midle]
+        // Second subarray is arr[midle+1..end]
+        public static void Merge(int[] array,int start,int midle, int end)
+        {
+            int leftlenght = midle - start + 1;
+            int rightlenght = end - midle;
+
+            int left = start;
+            int right = midle+1;
+
+            int[] tempArr = new int[leftlenght + rightlenght];
+            int tempArrindex = 0;
+            while (left <= midle && right <= end)
+            {
+                if (array[left] <= array[right])
+                {
+                    tempArr[tempArrindex]=array[left];
+                    tempArrindex++;
+                    left++;
+                }
+                else
+                {
+                    tempArr[tempArrindex] = array[right];
+                    tempArrindex++;
+                    right++;
+                }
+            }
+
+            while (left <= midle)
+            {
+                tempArr[tempArrindex] = array[left];
+                tempArrindex++;
+                left++;
+            }
+            while(right <= end)
+            {
+                tempArr[tempArrindex] = array[right];
+                tempArrindex++;
+                right++;
+            }
+
+            tempArrindex = 0;
+            int startindex = start;
+            while(startindex <= end)
+            {
+                array[startindex] = tempArr[tempArrindex];
+                startindex++;
+                tempArrindex++;
+            }
+
+        }
+
+
+
+
+
+
+        public static int[] InsertSort(int[] unsorted)
+        {
+            for (int i = 1; i < unsorted.Length; i++)
+            {
+                int j = i;
+
+                if (unsorted[i - 1] < unsorted[i])
+                    continue;
+
+                while (j!=0 && unsorted[j-1]>unsorted[j])
+                {
+                    int temp = unsorted[j-1];
+                    unsorted[j-1]=unsorted[j];
+                    unsorted[j]=temp;
+                    j--;
+                }
+            }
+            return unsorted; //now sorted 
+        }
+
+        public static int[] InsertSort2(int[] arr)
+        {
+            for (int i = 1; i < arr.Length; i++)
+            {
+                int j = i - 1;
+                while (j >= 0 && arr[j + 1] < arr[j])
+                {
+                    int tmp = arr[j + 1];
+                    arr[j + 1] = arr[j];
+                    arr[j] = tmp;
+                    j--;
+                }
+            }
+            return arr;
+        }
+
+        public static int[] InsertSortkey(int[] arr)
+        {
+            for (int i = 1; i < arr.Length; i++)
+            {
+                int key = arr[i];
+                int j = i - 1;
+
+                while (j >= 0 && arr[j] >key)
+                {
+                    arr[j + 1] = arr[j];
+                    j--;
+                }
+                arr[j+1] = key;
+            }
+            return arr;
+        }
+
+        public static int MemoClimb(int n, Dictionary<int,int> memo)
+        {
+            if (n < 0) return 0;
+            if (n == 0) return 1;
+
+            if (memo.ContainsKey(n))
+                return memo[n];
+
+            memo[n] = MemoClimb(n - 1, memo) + MemoClimb(n - 2, memo);
+
+            return memo[n];
+        }
+
+
+        public static int ClimbStairs(int n)
+        {
+            Dictionary<int,int> memo=new Dictionary<int,int>();
+            return MemoClimb(n, memo);
+
+        }
+
+        public static int fibo(int iterations)
+        {
+            if (iterations==0) return 0;
+            if (iterations==1) return 1;
+
+            return fibo(iterations-1)+fibo(iterations-2);
+
+        }
+
+        public static int factroral(int x)
+        {
+            if (x == 0) return 1;
+            return x*factroral(x-1);
+        }
+
 
         #region Que
 
@@ -63,7 +562,45 @@ namespace RandomCode
 
         #endregion
 
+        #region myQueStack
 
+        public class MyStack
+        {
+            private Queue<int> q;
+
+            public MyStack()
+            {
+                q = new Queue<int>();
+            }
+
+
+            public void Push(int x)
+            {
+                q.Enqueue(x);
+                for (int i = q.Count - 1; i >0; i--)
+                {
+                   q.Enqueue((int)q.Dequeue());
+                }
+            }
+
+            public int Pop()
+            {
+                return q.Dequeue();
+            }
+
+            public int Top()
+            {
+                return (int)q.Peek();
+            }
+
+            public bool Empty()
+            {
+                return q.Count == 0;
+            }
+        }
+
+
+        #endregion
 
         #region LinkedLists
 
@@ -661,7 +1198,7 @@ return false;*/
             return baseball.Sum();
         }
 
-        public int MinEatingSpeed(int[] piles, int h)
+        public int MinEatingSpeedX(int[] piles, int h)
         {
             int left = 1;
             int right = piles.Max();
