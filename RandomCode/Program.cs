@@ -68,6 +68,49 @@ namespace RandomCode
 
         }
 
+        public static int CarFleet(int target, int[] position, int[] speed)
+        {
+            var collection = new List<(int Position, double ArrivalTime)>();
+            for (int i = 0; i < speed.Length; i++)
+            {
+                collection.Add((position[i],((double)(target - position[i])) / speed[i]));
+            }
+
+            collection.Sort((a, b) => b.Position.CompareTo(a.Position));
+            double remberedtime = collection[0].ArrivalTime;
+            int fleet = 1;
+            foreach (var item in collection)
+            {
+                if(item.ArrivalTime > remberedtime)
+                {
+                    fleet++;
+                    remberedtime = item.ArrivalTime;
+                }
+            }
+            return fleet;
+
+        }
+
+        public static int[] DailyTemperaturesX(int[] temperatures)
+        {
+            int n = temperatures.Length;
+            int[] awnser=new int[n];
+            Stack<int> stack = new Stack<int>();
+            for (int i = 0; i < n; i++)
+            {
+                int temperature = temperatures[i];
+                while(stack.Count>0 && temperature > temperatures[stack.Peek()])
+                {
+                    int x = stack.Pop();
+                    awnser[x]=i-x;
+                }
+
+
+                stack.Push(i);
+            }
+            return awnser;
+
+        }
         public static int Trap(int[] height)
         {
             int maxRight  = height[height.Length-1];
