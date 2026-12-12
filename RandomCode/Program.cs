@@ -12,11 +12,11 @@ namespace RandomCode
             //string []strs = { "5", "D", "+", "C" };
             int [][]nums = { new int[]{0, 2}, new int[]{2, 0}, new int[]{2, 2} };
             int []nums1 = { 1,3,3,4,4,5,6,7,8,8,8,9,12};
-            int []nums2 = { 0, 2, 0, 3, 1, 0, 1, 3, 2, 1 };
+            int []nums2 = { 5, 7, 4 };
             //string Teststring = "([{}])";
 
             //var awnser = BinarySearchT(nums1,9);
-            var awnser = Trap(nums2);
+            var awnser = LargestRectangleArea(nums2);
             Console.WriteLine(awnser);
 
             //int x = 44;
@@ -66,6 +66,50 @@ namespace RandomCode
             }
             // end
 
+        }
+
+        public static ListNode ReverseListX2(ListNode head)
+        {
+            ListNode previous = null;
+            while( head != null )
+            {
+                var temp = head.next;
+                head.next = previous;
+                previous = head;
+                head = temp;
+            }
+            return previous;
+
+
+        }
+
+        public static int LargestRectangleArea(int[] heights)
+        {
+            int maxArea = 0;
+            int lenght = heights.Length;
+            var heightsColection = new Stack<(int Position, int Height)>();
+            for (int i = 0; i < lenght; i++)
+            {
+                int start = heights[i];
+                int startposition = i;
+                while(heightsColection.Count > 0 && start < heightsColection.Peek().Height)
+                {
+                    var set = heightsColection.Pop();
+                    int area = set.Height * (i - set.Position);
+                    startposition = set.Position;
+                    if (area > maxArea)
+                        maxArea = area;
+                }
+                heightsColection.Push((startposition, start));
+            }
+            while (heightsColection.Count > 0 )
+            {
+                    var set = heightsColection.Pop();
+                    int area = set.Height * (lenght - set.Position);
+                    if(area > maxArea)
+                        maxArea = area;
+            }
+            return maxArea;
         }
 
         public static int CarFleet(int target, int[] position, int[] speed)
