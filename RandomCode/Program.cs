@@ -710,28 +710,27 @@ namespace RandomCode
             {
                 ListNode StartNode = new ListNode();
                 ListNode MovingPointer = StartNode;
-                while(list1!=null && list2!= null)
+                while (list1 != null && list2 != null)
                 {
-                    if(list1.val<list2.val)
+                    if(list1.val< list2.val)
                     {
-                        ListNode temp = list1.next;
                         MovingPointer.next = list1;
-                        list1 = temp;
+                        list1 = list1.next;
                     }
                     else
                     {
-                        ListNode temp = list2.next;
                         MovingPointer.next = list2;
-                        list2 = temp;
+                        list2 = list2.next;
                     }
                     MovingPointer = MovingPointer.next;
                 }
                 if(list1!=null)
-                 MovingPointer.next=list1;
-                if(list2!=null)
-                 MovingPointer.next=list2;
+                MovingPointer.next=list1;
+                if (list2 != null)
+                    MovingPointer.next = list2;
 
                 return StartNode.next;
+
 
             }
 
@@ -776,13 +775,12 @@ namespace RandomCode
             {
                 ListNode slow = head;
                 ListNode fast = head;
-                while (fast!=null && fast.next!=null)
+                while (fast != null && fast.next !=null)
                 {
                     slow = slow.next;
                     fast = fast.next.next;
-                    if(slow==fast)
+                    if (slow == fast)
                         return true;
-
                 }
                 return false;
 
