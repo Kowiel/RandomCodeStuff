@@ -69,6 +69,39 @@ namespace RandomCode
 
         }
 
+        public void ReorderList(ListNode head)
+        {
+            ListNode head1 = head;
+            ListNode slow = head;
+            ListNode fast = head.next;
+            while(fast !=null && fast.next!=null)
+            {
+                slow = slow.next;
+                fast = fast.next.next;
+            }
+            ListNode newHead2 = slow.next; //thats the midle. 
+            slow.next = null;
+
+            ListNode PrevHead2 = null; // will be new head aver reversall
+            while(newHead2!=null)
+            {
+                ListNode temp = newHead2.next;
+                newHead2.next = PrevHead2;
+                PrevHead2 = newHead2;
+                newHead2 = temp;
+            }
+
+            while(PrevHead2!=null)
+            {
+                ListNode Temp1 = head1.next;
+                ListNode Temp2 = PrevHead2.next;
+                head1.next= PrevHead2;
+                PrevHead2.next = Temp1;
+                head1 = Temp1;
+                PrevHead2=Temp2;
+            }
+            
+        }
         public static int SearchW(int[] nums, int target)
         {
             int L = 0;
