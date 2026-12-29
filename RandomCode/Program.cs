@@ -68,6 +68,25 @@ namespace RandomCode
             // end
 
         }
+        public static ListNode RemoveNthFromEnd(ListNode head, int n)
+        {
+            ListNode Dumy = new ListNode();
+            Dumy.next = head;
+            ListNode slow = Dumy;
+            ListNode fast = Dumy;
+            for (int i = 0; i < n; i++)
+            {
+                fast= fast.next;
+            }
+            while(fast!=null&&fast.next!=null)
+            {
+                fast = fast.next;
+                slow = slow.next;
+            }
+            slow.next = slow.next.next;
+            return Dumy.next;
+        }
+
 
         public void ReorderList(ListNode head)
         {
